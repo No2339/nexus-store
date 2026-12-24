@@ -1,115 +1,115 @@
+import { formatPrice, getDiscountedPrice, getSavings } from './utils/price';
 
 function Cart({ cartItems, onRemove, onIncrease, onDecrease }) {
+  const totalPrice = cartItems.reduce(
+    (total, item) => total + getDiscountedPrice(item) * item.quantity,
+    0
+  );
 
- const totalPrice = cartItems.reduce(
-  (total, item) =>
-    total +
-    item.price * (1 - item.discountPercentage / 100) * item.quantity,
-  0
-);
+  const totalQuantity = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   return (
     <div className="cart-page">
-
       <div className="cart-header">
         <div>
           <p className="section-label">YOUR SHOPPING</p>
           <h1>Shopping Cart</h1>
         </div>
 
-        <span className="cart-items-count">
-          {cartItems.reduce((total, item) => total + item.quantity, 0)} Items
-        </span>
+        <span className="cart-items-count">{totalQuantity} Items</span>
       </div>
 
       {cartItems.length === 0 ? (
-
         <div className="empty-cart">
           <h2>Your cart is empty</h2>
-          <p>Looks like you haven't added anything yet.</p>
+          <p>Looks like you haven&apos;t added anything yet.</p>
         </div>
-
       ) : (
-
         <div className="cart-layout">
-
           <div className="cart-products">
+            {cartItems.map((item) => {
+              const reachedStockLimit =
+                Number.isFinite(item.stock) && item.quantity >= item.stock;
 
-            {cartItems.map((item) => (
+              return (
+                <article className="cart-item" key={item.id}>
+                  <img src={item.thumbnail} alt={item.title} loading="lazy" />
 
-              <div className="cart-item" key={item.id}>
+                  <div className="cart-item-info">
+                    <h3>{item.title}</h3>
 
-                <img
-                  src={item.thumbnail}
-                  alt={item.title}
-                />
+                    <div className="product-pricing">
+                      <div className="price-badge">
+                        -{item.discountPercentage}% OFF
+                      </div>
 
-                <div className="cart-item-info">
+                      <div className="price-values">
+                        <strong className="current-price">
+                          {formatPrice(getDiscountedPrice(item))}
+                        </strong>
+                        <del>{formatPrice(item.price)}</del>
+                      </div>
 
-                  <h3>{item.title}</h3>
+                      <p className="price-saving">
+                        You save: {formatPrice(getSavings(item))}
+                      </p>
+                    </div>
 
-              
-<div className="product-pricing">
+                    <div className="quantity-controls">
+                      <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.title}`}
+                        onClick={() => onDecrease(item.id)}
+                      >
+                        -
+                      </button>
 
-  <div className="price-badge">
-    -{item.discountPercentage}% OFF
-  </div>
+                      <span>{item.quantity}</span>
 
-  <div className="price-values">
-    <h2>
-      ${(item.price * (1 - item.discountPercentage / 100)).toFixed(2)}
-    </h2>
+                      <button
+                        type="button"
+                        aria-label={`Increase quantity of ${item.title}`}
+                        onClick={() => onIncrease(item.id)}
+                        disabled={reachedStockLimit}
+                        title={
+                          reachedStockLimit
+                            ? 'Maximum available stock reached'
+                            : undefined
+                        }
+                      >
+                        +
+                      </button>
+                    </div>
 
-    <del>${item.price}</del>
-  </div>
-
-  <p className="price-saving">
-    You save: ${(item.price * item.discountPercentage / 100).toFixed(2)}
-  </p>
-
-</div>
-
-
-                  <div className="quantity-controls">
-
-                    <button onClick={() => onDecrease(item.id)}>
-                      -
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button onClick={() => onIncrease(item.id)}>
-                      +
-                    </button>
-
+                    {reachedStockLimit && (
+                      <p className="stock-limit-message">
+                        Maximum available stock reached
+                      </p>
+                    )}
                   </div>
 
-                </div>
+                  <div className="cart-item-actions">
+                    <strong>
+                      {formatPrice(getDiscountedPrice(item) * item.quantity)}
+                    </strong>
 
-                <div className="cart-item-actions">
-
-                  <strong>
-                     {(item.price * (1 - item.discountPercentage / 100)).toFixed(2)* item.quantity}$
-
-                  </strong>
-
-                  <button
-                    className="remove-button"
-                    onClick={() => onRemove(item.id)}
-                  >
-                    Remove
-                  </button>
-
-                </div>
-
-              </div>
-
-            ))}
-
+                    <button
+                      type="button"
+                      className="remove-button"
+                      onClick={() => onRemove(item.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="cart-summary">
-
+          <aside className="cart-summary">
             <h2>Order Summary</h2>
 
             <div className="summary-row">
@@ -119,27 +119,18 @@ function Cart({ cartItems, onRemove, onIncrease, onDecrease }) {
 
             <div className="summary-row">
               <span>Total Quantity</span>
-              <span>
-                {cartItems.reduce(
-                  (total, item) => total + item.quantity,
-                  0
-                )}
-              </span>
+              <span>{totalQuantity}</span>
             </div>
 
-            <div className="summary-divider"></div>
+            <div className="summary-divider" />
 
             <div className="summary-total">
               <span>Total Price</span>
-              <strong>{totalPrice.toFixed(2)}$</strong>
+              <strong>{formatPrice(totalPrice)}</strong>
             </div>
-
-          </div>
-
+          </aside>
         </div>
-
       )}
-
     </div>
   );
 }

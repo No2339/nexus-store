@@ -1139,24 +1139,6 @@ a {
   }
 }
 
-.product-policies {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.policy-item:hover {
-  background: #f1f0ff;
-  transform: translateX(4px);
-}
-
-@media (max-width: 600px) {
-  .policy-item {
-    padding: 15px;
-  }
-}
-
-
 /* Related Products Section */
 .related-products {
   margin-top: 70px;
@@ -1269,4 +1251,88 @@ a {
   .related-product-card h3 {
     font-size: 14px;
   }
+}
+
+/* ==============================
+   PRICING, BUTTON STATES, LOAD MORE
+============================== */
+
+.product-pricing {
+  display: grid;
+  gap: 6px;
+}
+
+.price-badge {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e9f9ef;
+  color: #16834a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.price-values {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.current-price {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.price-values del,
+.related-product-card del {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price-saving {
+  color: #16834a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.load-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 36px 0 10px;
+}
+
+.load-more-button,
+.retry-button {
+  padding: 13px 24px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.load-more-button:hover,
+.retry-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.retry-button {
+  margin-top: 16px;
+}
+
+.stock-limit-message {
+  margin-top: 8px;
+  color: #b7791f;
+  font-size: 13px;
+  font-weight: 600;
 }
