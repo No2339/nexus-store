@@ -4,13 +4,11 @@ A responsive e-commerce frontend built with React and Vite. NEXUS Store lets use
 
 Product data is provided by the [DummyJSON API](https://dummyjson.com/). This project focuses on the frontend experience; it does not include a backend, authentication, real checkout, or payment processing.
 
-<!--
-After deployment, replace this comment with the live demo link:
-
 ## Live Demo
 
-[View the live demo](https://your-demo-url.example)
+[View the live demo](https://nexus-store-snowy.vercel.app)
 
+<!--
 After adding screenshots to docs/screenshots/, uncomment this section:
 
 ## Screenshots
